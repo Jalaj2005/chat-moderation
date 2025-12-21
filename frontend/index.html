@@ -1,25 +1,55 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>Chat Moderation Assistant</title>
-  <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeChat AI Moderator</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <div class="chat-container">
-    <h2>Chat Moderation Assistant</h2>
+    <div class="app-container">
+        <main class="chat-section">
+            <div class="chat-header">
+                <div class="status-indicator"></div>
+                <span>Live Community Chat</span>
+            </div>
 
-    <div id="chat-box"></div>
+            <div id="chat-box" class="chat-display">
+                <div class="msg system">Welcome! AI Moderation is active.</div>
+            </div>
 
-    <div class="input-area">
-      <input type="text" id="messageInput" placeholder="Type a message..." />
-      <button type="button" onclick="sendMessage()">Send</button>
+            <div class="input-container">
+                <div id="typing-indicator" class="hidden">AI is analyzing...</div>
+                <div class="input-wrapper">
+                    <input type="text" id="messageInput" placeholder="Type a message..." autocomplete="off">
+                    <button id="sendBtn" onclick="sendMessage()">Send</button>
+                </div>
+            </div>
+        </main>
+
+        <aside id="mod-assistant" class="mod-panel">
+            <div class="panel-header">
+                <h3>AI Assistant</h3>
+            </div>
+            
+            <div id="analysis-content" class="empty-state">
+                <p>Everything looks safe. Continue your conversation!</p>
+            </div>
+
+            <div id="violation-card" class="violation-card hidden">
+                <div class="alert-header">⚠️ Content Warning</div>
+                <p id="violation-type">Tone: Aggressive / Toxic</p>
+                <hr>
+                <div class="suggestion-box">
+                    <span>Suggested Alternative:</span>
+                    <p id="suggested-text">"I disagree with that point, can we discuss further?"</p>
+                    <button class="apply-btn" onclick="applySuggestion()">Apply Alternative</button>
+                </div>
+            </div>
+        </aside>
     </div>
 
-    <div id="warning-box"></div>
-  </div>
-
-  <script src="script.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
